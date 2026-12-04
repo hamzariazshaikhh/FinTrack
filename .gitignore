@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Dependencies
+/vendor/
+
+# Environment
+.env
+
+# Logs
+*.log
+
+# PHPUnit
+/.phpunit.cache/
