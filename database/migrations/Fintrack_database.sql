@@ -56,3 +56,22 @@ CREATE TABLE IF NOT EXISTS transactions (
     INDEX idx_txn_user_date (user_id, transaction_date),
     INDEX idx_txn_account (account_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+CREATE TABLE IF NOT EXISTS transfers (
+    id               INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    user_id          INT UNSIGNED NOT NULL,
+    from_account_id  INT UNSIGNED NOT NULL,
+    to_account_id    INT UNSIGNED NOT NULL,
+    amount           DECIMAL(12,2) NOT NULL,
+    description      VARCHAR(255) NULL,
+    transfer_date    DATE NOT NULL,
+    is_voided        TINYINT(1) NOT NULL DEFAULT 0,
+    created_at       DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    CONSTRAINT fk_transfers_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT fk_transfers_from FOREIGN KEY (from_account_id) REFERENCES accounts(id) ON DELETE CASCADE,
+    CONSTRAINT fk_transfers_to FOREIGN KEY (to_account_id) REFERENCES accounts(id) ON DELETE CASCADE,
+    CONSTRAINT chk_transfers_amount CHECK (amount > 0),
+    INDEX idx_transfers_user (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

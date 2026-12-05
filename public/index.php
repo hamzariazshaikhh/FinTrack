@@ -26,6 +26,13 @@ use FinTrack\Services\CategoryService;
 use FinTrack\Services\TransactionService;
 
 
+use FinTrack\Controllers\TransferController;
+use FinTrack\Repositories\TransferRepository;
+use FinTrack\Services\TransferService;
+
+use FinTrack\Controllers\ReportController;
+
+
 Session::start();
 
 $router = new Router();
@@ -64,8 +71,32 @@ $transactionController = new TransactionController(
 
 
 $authController = new AuthController($authService);
-$dashboardController = new DashboardController($authService);
+$dashboardController = new DashboardController(
+    $authService,
+    $accountService,
+    $transactionService,
+    $categoryService
+);
 $profileController = new ProfileController($authService);
+
+$transferRepository = new TransferRepository($database->getPdo());
+$transferService = new TransferService(
+    $transferRepository,
+    $accountRepository,
+    $database->getPdo()
+);
+$transferController = new TransferController(
+    $authService,
+    $transferService,
+    $accountService
+);
+
+$reportController = new ReportController(
+    $authService,
+    $transactionService,
+    $accountService
+);
+
 
 require dirname(__DIR__) . '/routes/web.php';
 

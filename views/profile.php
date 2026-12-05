@@ -82,9 +82,9 @@
                 <h2 class="h5 mb-3">Quick actions</h2>
                 <div class="d-grid gap-2">
                     <a href="/dashboard" class="btn btn-primary">Dashboard</a>
-                    <a href="/accounts" class="btn btn-outline-primary">Accounts</a>
-                    <a href="/categories" class="btn btn-outline-primary">Categories</a>
-                    <a href="/transactions" class="btn btn-outline-primary">Transactions</a>
+                    <a href="/accounts" class="btn btn-primary">Accounts</a>
+                    <a href="/categories" class="btn btn-primary">Categories</a>
+                    <a href="/transactions" class="btn btn-primary">Transactions</a>
                 </div>
             </div>
         </div>

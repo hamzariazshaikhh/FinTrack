@@ -30,3 +30,15 @@ $router->add('POST', '/categories',              [$categoryController, 'store'])
 $router->add('GET',  '/transactions',            [$transactionController, 'index']);
 $router->add('POST', '/transactions',            [$transactionController, 'store']);
 $router->add('POST', '/transactions/{id}/void',  [$transactionController, 'void']);
+
+
+/** @var \FinTrack\Controllers\TransferController $transferController */
+
+$router->add('GET',  '/transfers',               [$transferController, 'index']);
+$router->add('POST', '/transfers',               [$transferController, 'store']);
+$router->add('POST', '/transfers/{id}/void',     [$transferController, 'void']);
+
+
+/** @var \FinTrack\Controllers\ReportController $reportController */
+
+$router->add('GET', '/reports', [$reportController, 'index']);

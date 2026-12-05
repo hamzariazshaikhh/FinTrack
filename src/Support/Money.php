@@ -35,4 +35,13 @@ final class Money
             throw new RuntimeException('The bcmath PHP extension is required for money calculations.');
         }
     }
+
+
+        public static function compare(string $left, string $right): int
+    {
+        self::guard();
+
+        return bccomp($left, $right, 2);
+    }
+
 }

@@ -120,4 +120,26 @@ final class TransactionService
     {
         return $this->transactions->findByUser($userId);
     }
+
+    public function sumByType(int $userId, string $type): string
+    {
+        return $this->transactions->sumByType($userId, $type);
+    }
+
+
+    public function monthlyTotals(int $userId, int $months = 6): array
+    {
+        return $this->transactions->monthlyTotals($userId, $months);
+    }
+
+    public function expenseByCategory(int $userId): array
+    {
+        return $this->transactions->expenseByCategory($userId);
+    }
+
+
+
+
+
+
 }

@@ -27,6 +27,9 @@
                     <li class="nav-item"><a class="nav-link" href="/accounts">Accounts</a></li>
                     <li class="nav-item"><a class="nav-link" href="/categories">Categories</a></li>
                     <li class="nav-item"><a class="nav-link" href="/transactions">Transactions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/transfers">Transfers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/reports">Reports</a></li>
+
                 </ul>
 
                 <ul class="navbar-nav">
@@ -36,6 +39,7 @@
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end">
                             <li><a class="dropdown-item" href="/profile">Profile</a></li>
+
                             <li>
                                 <form method="post" action="/logout">
                                     <?= \FinTrack\Core\Csrf::field() ?>
@@ -47,7 +51,7 @@
                 </ul>
             <?php else: ?>
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item "><a class="nav-link" href="/login">Log in</a></li>
+                    <li class="nav-item "><a class="nav-link " href="/login">Log in</a></li>
                     <li class="nav-item">
                         <a class="btn btn-primary btn-sm mt-lg-0" href="/register">Register</a>
                     </li>

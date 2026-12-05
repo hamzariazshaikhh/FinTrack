@@ -168,4 +168,38 @@ final class Validator
         return $errors;
     }
 
+
+        /** @return array<string, string> */
+    public static function validateTransfer(
+        int $fromAccountId,
+        int $toAccountId,
+        string $amount,
+        string $date
+    ): array {
+        $errors = [];
+
+        if ($fromAccountId <= 0) {
+            $errors['from_account_id'] = 'Please select a source account.';
+        }
+
+        if ($toAccountId <= 0) {
+            $errors['to_account_id'] = 'Please select a destination account.';
+        }
+
+        if (
+            $amount === ''
+            || preg_match('/^\d+(\.\d{1,2})?$/', $amount) !== 1
+            || (float) $amount <= 0.0
+        ) {
+            $errors['amount'] = 'Amount must be a number greater than zero (max 2 decimals).';
+        }
+
+        $parsed = \DateTime::createFromFormat('!Y-m-d', $date);
+        if ($parsed === false || $parsed->format('Y-m-d') !== $date) {
+            $errors['transfer_date'] = 'Invalid date.';
+        }
+
+        return $errors;
+    }
+
 }
